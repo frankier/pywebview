@@ -847,6 +847,10 @@ class BrowserView:
         self.window.setFrame_display_(frame, True)
 
         config = WebKit.WKWebViewConfiguration.alloc().init()
+        preferences = config.preferences()
+        if hasattr(preferences, 'setElementFullscreenEnabled_'):  # macOS 12.3+
+            preferences.setElementFullscreenEnabled_(True)
+
         self.webview = BrowserView.WebKitHost.alloc().initWithFrame_configuration_(rect, config)
         self.webview.pywebview_window = window
 
