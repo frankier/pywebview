@@ -432,6 +432,10 @@ jobs:
         # android.accept_sdk_license) and pins cython<3.0 itself, so neither
         # wants naming here.
         pip install 'buildozer==1.6.0'
+        # Buildozer normalizes 38.0.0-rc1 to 38.0.0rc1, which sdkmanager
+        # cannot install. Select the newest stable build tools on cold builds.
+        target=$(python -c 'import buildozer; print(buildozer.__path__[0])')
+        sed -i '/latest_v_build_tools = sorted(available_v_build_tools)/i\        available_v_build_tools = [v for v in available_v_build_tools if not v.is_prerelease]' "$target/targets/android.py"
 
     - name: Build APK
       # Capped below the job budget so a genuinely stuck build still leaves time
