@@ -26,6 +26,7 @@
 - `All` Include aligned logging levels in console log messages and allow customizing their format through `webview.settings['LOG_FORMAT']`. [#1889](https://github.com/r0x0r/pywebview/pull/1889)
 - `All` New `webview.clear_data()` function that removes website data for all windows. Select cookies, the HTTP cache or web storage with the new `webview.WebsiteData` flags, e.g. `webview.clear_data(WebsiteData.CACHE)` to load changed files again. It removes all kinds of data by default. Qt cannot remove web storage, and on Qt open pages must be reloaded after the cache is cleared. [#1752](https://github.com/r0x0r/pywebview/issues/1752)
 - `QT` Support the `response_received` event for the main document on Qt 6.6 or newer.
+- `QT` Support HTML fullscreen requests in QtWebEngine. [#1287](https://github.com/r0x0r/pywebview/issues/1287)
 - `WinUI3` New WinUI 3 backend hosting WebView2, for platforms where pythonnet is unavailable, such as Windows on ARM64. Install it with `pip install "pywebview[winui3]"` and select it with `gui='winui3'`; it is also used automatically when WinForms cannot be loaded. Built on PyWinRT 4 and the Windows App SDK 2.x. Requires Python 3.11 or newer, the Edge WebView2 Runtime and the Windows App Runtime 2.x, at least the release that the installed `winrt-Microsoft.WindowsAppRuntime.Bootstrap` names (2.6.4 for its version 4!2.6.4). CI reads that release from the bootstrap rather than pinning one. [#1837](https://github.com/r0x0r/pywebview/pull/1837)
 
 ### 🚀 Improvements
