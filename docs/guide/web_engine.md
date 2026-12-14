@@ -63,3 +63,5 @@ webview.start(gui='qt')
 ## QtWebKit
 
 * Debugging is not supported
+
+On WebView2 on WinForms and WinUI 3, a page can call `element.requestFullscreen()` in a click handler to show just that element in full screen. Call `document.exitFullscreen()` to leave full screen. See the [example](https://github.com/r0x0r/pywebview/blob/master/examples/element_fullscreen.py).
