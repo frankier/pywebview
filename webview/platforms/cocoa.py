@@ -243,6 +243,7 @@ class BrowserView:
             i.webview.loadHTMLString_baseURL_('', None)
             i.webview.removeFromSuperview()
             i.webview = None
+            i.window.webview = None
 
             i.closed.set()
             if BrowserView.instances == {}:
@@ -847,7 +848,12 @@ class BrowserView:
         self.window.setFrame_display_(frame, True)
 
         config = WebKit.WKWebViewConfiguration.alloc().init()
+        preferences = config.preferences()
+        if hasattr(preferences, 'setElementFullscreenEnabled_'):  # macOS 12.3+
+            preferences.setElementFullscreenEnabled_(True)
+
         self.webview = BrowserView.WebKitHost.alloc().initWithFrame_configuration_(rect, config)
+        self.window.webview = self.webview
         self.webview.pywebview_window = window
 
         self._browserDelegate = BrowserView.BrowserDelegate.alloc().init()
@@ -928,7 +934,8 @@ class BrowserView:
             self.window.setBackgroundColor_(
                 BrowserView.nscolor_from_hex(window.background_color, 0)
             )
-            self.webview.setValue_forKey_(True, 'drawsTransparentBackground')
+            # drawsBackground is not deprecated, unlike drawsTransparentBackground.
+            self.webview.setValue_forKey_(False, 'drawsBackground')
         else:
             self.window.setBackgroundColor_(BrowserView.nscolor_from_hex(window.background_color))
 
